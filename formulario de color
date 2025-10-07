@@ -1,0 +1,162 @@
+<!DOCTYPE html> <!-- Define el tipo de documento como HTML5 -->
+<html lang="es"> <!-- Inicia el documento HTML y establece el idioma del contenido en español -->
+<head> <!-- Contenedor para metadatos y enlaces a recursos externos -->
+  <meta charset="UTF-8"> <!-- Especifica la codificación de caracteres del documento como UTF-8, que soporta la mayoría de los caracteres -->
+  <title>Formulario de Contacto Accesible</title> <!-- Define el título que se muestra en la pestaña del navegador -->
+  <style> /* Inicia un bloque de estilos CSS internos para la página */
+    body { /* Selector que aplica estilos al elemento <body> */
+      font-family: Arial, sans-serif; /* Establece la fuente del texto */
+      background: #eccece; /* Define el color de fondo del cuerpo de la página a blanco */
+    }
+    .container { /* Selector de clase para el contenedor principal del formulario */
+      max-width: 400px; /* Ancho máximo del contenedor */
+      margin: 30px auto; /* Centra el contenedor horizontalmente y le da un margen superior/inferior de 30px */
+      border: 2px solid #04314b; /* Define un borde sólido de 2px de color azul claro */
+      border-radius: 10px; /* Redondea las esquinas del borde */
+      padding: 25px 20px 20px 20px; /* Añade espacio interno (relleno) */
+      background: #24651a; /* Establece el color de fondo del contenedor a blanco */
+    }
+    h1 { /* Selector para todos los elementos <h1> */
+      font-size: 1.4em; /* Tamaño de la fuente, 1.4 veces el tamaño de la fuente base */
+      text-align: center; /* Centra el texto horizontalmente */
+    }
+    .instructions { /* Selector de clase para la sección de instrucciones */
+      background: #043451; /* Color de fondo azul muy claro */
+      border: 2px solid #dc0707; /* Borde sólido de 2px de color azul */
+      padding: 8px 10px; /* Espacio interno */
+      font-size: 1em; /* Tamaño de fuente estándar */
+      margin-bottom: 16px; /* Margen inferior para separarlo del siguiente elemento */
+    }
+    .instructions strong { /* Selector para los elementos <strong> dentro de .instructions */
+      font-weight: bold; /* Asegura que el texto esté en negrita */
+    }
+    .timer { /* Selector de clase para el contenedor del temporizador */
+      background: #fbeaec; /* Color de fondo rosado claro */
+      border: 2px solid #080453; /* Borde sólido de 2px de color rojo claro */
+      color: #d46a07; /* Color del texto a rojo oscuro */
+      text-align: center; /* Centra el texto */
+      font-size: 1.05em; /* Tamaño de fuente ligeramente más grande */
+      padding: 7px 0; /* Espacio interno vertical */
+      border-radius: 4px; /* Redondea las esquinas */
+      margin-bottom: 18px; /* Margen inferior */
+      font-weight: bold; /* Texto en negrita */
+      min-height: 28px; /* Altura mínima para evitar que el diseño salte */
+    }
+    label { /* Selector para todos los elementos <label> */
+      font-weight: bold; /* Texto en negrita */
+      color: #c1c10d; /* Color del texto gris oscuro */
+      display: block; /* Hace que la etiqueta ocupe toda la línea, colocando el input debajo */
+      margin-bottom: 4px; /* Margen inferior */
+      margin-top: 10px; /* Margen superior */
+    }
+    input[type="text"], /* Selector para los campos de texto */
+    input[type="email"] { /* y los campos de correo electrónico */
+      width: 100%; /* Ocupa el 100% del ancho de su contenedor */
+      padding: 8px; /* Espacio interno */
+      border: 2px solid #b3e1fc; /* Borde sólido de 2px azul claro */
+      border-radius: 5px; /* Esquinas redondeadas */
+      font-size: 1em; /* Tamaño de fuente estándar */
+      margin-bottom: 14px; /* Margen inferior */
+      box-sizing: border-box; /* El padding y el borde se incluyen en el ancho total */
+      background: #d3049c; /* Fondo blanco */
+      transition: border-color 0.2s; /* Transición suave para el color del borde */
+    }
+    input[type="text"]:focus, /* Selector para cuando un campo de texto tiene el foco */
+    input[type="email"]:focus { /* o un campo de email tiene el foco */
+      border-color: #956d8f; /* Cambia el color del borde a un azul más oscuro */
+      outline: none; /* Elimina el contorno predeterminado del navegador */
+      box-shadow: 0 0 0 2px #0e0e0d; /* Añade un "resplandor" o sombra exterior para indicar el foco */
+    }
+    .required-star { /* Selector para el asterisco de campo requerido */
+      color: #c5430b; /* Color rojo oscuro */
+    }
+    button[type="submit"] { /* Selector para el botón de envío */
+      width: 100%; /* Ocupa todo el ancho */
+      background: #90caf9; /* Color de fondo azul claro */
+      color: #05154c; /* Color del texto blanco */
+      padding: 11px; /* Espacio interno */
+      font-size: 1em; /* Tamaño de fuente estándar */
+      border: none; /* Sin borde */
+      border-radius: 5px; /* Esquinas redondeadas */
+      font-weight: bold; /* Texto en negrita */
+      cursor: pointer; /* Cambia el cursor a una mano para indicar que es clickeable */
+      transition: background 0.2s; /* Transición suave para el color de fondo */
+      margin-top: 8px; /* Margen superior */
+      margin-bottom: 4px; /* Margen inferior */
+    }
+    button[type="submit"]:hover, /* Selector para cuando el cursor está sobre el botón */
+    button[type="submit"]:focus { /* o cuando el botón tiene el foco */
+      background: #12a478; /* Cambia el fondo a un azul más oscuro */
+      outline: none; /* Elimina el contorno predeterminado */
+    }
+    button[disabled] { /* Selector para el botón cuando está deshabilitado */
+      background: #7e0404 !important; /* Fondo gris claro (importante para sobreescribir otros estilos) */
+      color: #ce6706 !important; /* Color de texto gris (importante para sobreescribir) */
+      cursor: not-allowed !important; /* Cursor de "no permitido" (importante para sobreescribir) */
+    }
+    @media (max-width: 550px) { /* Inicia una regla de medios para pantallas con un ancho máximo de 550px */
+      .container {padding: 16px; max-width:99vw;} /* Ajusta el padding y el ancho del contenedor en pantallas pequeñas */
+    }
+  </style> <!-- Cierra el bloque de estilos CSS -->
+</head> <!-- Cierra la sección head -->
+<body> <!-- Inicia el cuerpo del documento, el contenido visible de la página -->
+  <main> <!-- Elemento principal del contenido de la página -->
+    <form class="container" autocomplete="off" aria-labelledby="form-title"> <!-- especificaciones disenadas para mejorar accesibilidad wed,para personas que utilizan tecnologia de asistencia -->
+      <h1 id="form-title">Formulario de Contacto Accesible</h1> <!-- Título del formulario, usado como etiqueta por aria-labelledby -->
+      <section class="instructions" aria-label="Instrucciones"> <!-- Sección con instrucciones y una etiqueta ARIA para lectores de pantalla -->
+        <strong>Instrucciones:</strong> <!-- Texto en negrita -->
+        Complete el formulario usando únicamente el teclado. <!-- Línea de instrucción -->
+        Use Tab para navegar entre campos y Enter para enviar. <!-- Segunda línea de instrucción -->
+      </section> <!-- Cierra la sección de instrucciones -->
+
+      <div class="timer" id="timer" role="status" aria-live="polite"> <!-- se utiliza para mejorar la accesibilidad en páginas dinámicas,Contenedor para el temporizador. role="status" y aria-live="polite" anuncian los cambios a los lectores de pantalla de forma no intrusiva -->
+        Tiempo restante: 90 segundos <!-- Texto inicial del temporizador -->
+      </div> <!-- Cierra el div del temporizador -->
+
+      <label for="nombre"> <!-- Etiqueta para el campo de nombre. El atributo 'for' lo asocia con el input con id="nombre" -->
+        Nombre Completo<span class="required-star" aria-hidden="true">*</span> <!-- Oculta el elemento solo para los lectores de pantalla, aunque siga siendo visible en la página/Texto de la etiqueta y un asterisco que está oculto para lectores de pantalla (aria-hidden) porque el campo ya está marcado como requerido -->
+      </label> <!-- Cierra la etiqueta -->
+      <input  /* Elemento de entrada de datos */
+        type="text" id="nombre" name="nombre" /* Tipo texto, con su id y nombre */
+        aria-required="true" required autocomplete="name" /*significa que el usuario debe completar ese campo, Atributos de accesibilidad y validación: es requerido y se puede autocompletar con el nombre del usuario */
+      > <!-- Cierra el input -->
+
+      <label for="correo"> <!-- Etiqueta para el campo de correo electrónico -->
+        Correo Electrónico<span class="required-star" ="true">*</span> <!-- Texto de la etiqueta ,correo e.con el asterisco visual -->
+      </label> <!-- Cierra la etiqueta -->
+      <input /* Elemento de entrada de datos *
+        type="email" id="correo" name="correo" /* Tipo email, con su id y nombre */
+        aria-required="true" required autocomplete="email" /*significa que el usuario debe completar ese campo, Atributos de accesibilidad y validación: es requerido y se puede autocompletar con el email del usuario */
+      > <!-- Cierra el input -->
+
+      <button type="submit" id="submitBtn">Enviar Formulario</button> <!-- Botón para enviar el formulario -->
+    </form> <!-- Cierra el formulario -->
+  </main> <!-- Cierra el contenido principal -->
+  <script> // Inicia un bloque de código JavaScript
+    // Temporizador de 90 segundos accesible
+    let seconds = 90; // Declara una variable para almacenar los segundos restantes, inicializada en 90
+    const timer = document.getElementById('timer'); // Obtiene la referencia al elemento del temporizador en el HTML
+    const btn = document.getElementById('submitBtn'); // Obtiene la referencia al botón de envío
+    timer.textContent = `Tiempo restante: ${seconds} segundos`; // Establece el texto inicial del temporizador
+
+    const timerInterval = setInterval(() => { // Crea un intervalo que ejecuta una función cada 1000 milisegundos (1 segundo)
+      seconds--; // Decrementa la variable de segundos en 1
+      timer.textContent = `Tiempo restante: ${seconds} segundos`; // Actualiza el texto del temporizador con el nuevo valor
+      if (seconds <= 0) { // Comprueba si el tiempo se ha agotado
+        timer.textContent = "Tiempo restante: 0 segundos"; // Asegura que el texto muestre 0
+        btn.disabled = true; // Deshabilita el botón de envío
+        clearInterval(timerInterval); // Detiene la ejecución del intervalo para no seguir contando en negativo
+      }
+    }, 1000); // El intervalo se ejecuta cada 1000 ms
+
+    // Accesibilidad: evitar envío al finalizar tiempo
+    document.querySelector('form').addEventListener('submit', function(e){ // Añade un "escuchador" de eventos al formulario que se activa al intentar enviarlo
+      if(seconds<=0){ // Comprueba si el tiempo ya se agotó cuando se intenta enviar
+        e.preventDefault(); // Previene la acción por defecto del formulario (que es enviarlo)
+        alert('El tiempo ha expirado. Recargue la página para intentarlo de nuevo.'); // Muestra una alerta al usuario
+      }
+      // Validación mínima podría agregarse aquí
+    });
+  </script> <!-- Cierra el bloque de JavaScript -->
+</body> <!-- Cierra el cuerpo del documento -->
+</html> <!-- Cierra el documento HTML -->
